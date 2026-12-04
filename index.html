@@ -462,8 +462,8 @@
   }
   :root[data-theme=dark][data-vidro] body{ background:#060a13; color:var(--mf-white); }
   /* fundo com névoa azul/ciano desfocada */
-  :root[data-theme=dark][data-vidro] .fundo-glass{ filter: saturate(115%); }
 
+  .sem-transicao, .sem-transicao *, .sem-transicao *::before, .sem-transicao *::after{ transition:none !important; animation:none !important; }
   /* ---------- Barras do topo ---------- */
   :root[data-theme=dark][data-vidro] header{ background:var(--g-header); border-bottom:1px solid var(--mf-line); box-shadow:0 1px 0 rgba(255,255,255,.05) inset, 0 8px 30px rgba(0,0,0,.35); }
   :root[data-theme=dark][data-vidro] header h1{ font-weight:650; letter-spacing:.2px; }
@@ -600,7 +600,8 @@
   :root[data-theme=dark][data-vidro] .toast.erro{ background:rgba(69,10,10,.80); border-color:rgba(248,113,113,.55); color:#fecaca; }
   :root[data-theme=dark][data-vidro] details > summary{ color:var(--mf-white); cursor:pointer; }
   :root[data-theme=dark][data-vidro] ::selection{ background:rgba(34,211,238,.30); color:#fff; }
-  :root[data-theme=dark][data-vidro] *{ scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.18) transparent; }
+  :root[data-theme=dark][data-vidro]{ scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.18) transparent; }
+  :root[data-theme=dark][data-vidro] .tabela-scroll, :root[data-theme=dark][data-vidro] .barras-wrap{ scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.18) transparent; }
   :root[data-theme=dark][data-vidro] ::-webkit-scrollbar{ width:8px; height:8px; }
   :root[data-theme=dark][data-vidro] ::-webkit-scrollbar-thumb{ background:rgba(255,255,255,.16); border-radius:8px; }
   :root[data-theme=dark][data-vidro] ::-webkit-scrollbar-track{ background:transparent; }
@@ -2430,6 +2431,8 @@ function atualizarBotaoTema() {
 function alternarTema() {
   const r = document.documentElement;
   const prox = { light: 'dark', dark: 'vidro', vidro: 'light' }[temaAtual()];
+  r.classList.add('sem-transicao');
+  requestAnimationFrame(() => requestAnimationFrame(() => r.classList.remove('sem-transicao')));
   if (prox === 'light') { r.removeAttribute('data-theme'); r.removeAttribute('data-vidro'); }
   else { r.setAttribute('data-theme', 'dark'); if (prox === 'vidro') r.setAttribute('data-vidro', '1'); else r.removeAttribute('data-vidro'); }
   try { localStorage.setItem('tema', prox); } catch(e) {}
